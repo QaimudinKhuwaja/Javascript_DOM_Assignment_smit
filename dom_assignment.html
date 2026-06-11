@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DOM Assignment</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #0f0f1a; color: #e2e8f0; padding: 30px 20px; }
+
+    h1 { text-align: center; font-size: 2rem; color: #a78bfa; margin-bottom: 6px; }
+    .subtitle { text-align: center; color: #888; margin-bottom: 50px; font-size: 14px; }
+
+    .part-title {
+      font-size: 1.3rem; font-weight: bold; color: #fff;
+      background: #4c1d95; padding: 12px 20px;
+      border-radius: 10px; margin: 40px 0 20px;
+    }
+
+    .q-block {
+      background: #1a1a2e; border: 1px solid #2d2d5e;
+      border-radius: 12px; padding: 24px; margin-bottom: 24px;
+    }
+
+    .q-block h3 { color: #a78bfa; font-size: 1rem; margin-bottom: 14px; }
+    .q-block p, .q-block li { color: #cbd5e1; font-size: 14px; line-height: 1.8; }
+    .q-block ul, .q-block ol { padding-left: 20px; margin-top: 8px; }
+
+    pre {
+      background: #0d0d1f; border: 1px solid #2d2d5e;
+      border-radius: 8px; padding: 14px; font-family: monospace;
+      font-size: 13px; color: #7dd3fc; margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    .tree {
+      background: #0d0d1f; border-left: 3px solid #a78bfa;
+      padding: 14px 20px; border-radius: 0 8px 8px 0;
+      font-family: monospace; font-size: 13px; color: #a78bfa;
+      margin: 10px 0; white-space: pre;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th { background: #4c1d95; color: #fff; padding: 10px 14px; text-align: left; }
+    td { padding: 10px 14px; border-bottom: 1px solid #2d2d5e; color: #cbd5e1; vertical-align: top; }
+    tr:hover td { background: #1e1b4b; }
+
+    /* MCQ */
+    .mcq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mcq-card {
+      background: #1a1a2e; border: 1px solid #2d2d5e;
+      border-radius: 10px; padding: 16px;
+    }
+    .mcq-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; font-weight: bold; }
+    .mcq-card ul { list-style: none; padding: 0; }
+    .mcq-card li { font-size: 13px; color: #94a3b8; padding: 4px 0; }
+    .mcq-card li.correct { color: #4ade80; font-weight: bold; }
+
+    /* Practical */
+    .task-box {
+      background: #1a1a2e; border: 1px solid #2d2d5e;
+      border-radius: 12px; padding: 24px; margin-bottom: 24px;
+    }
+    .task-box h3 { color: #a78bfa; margin-bottom: 16px; }
+
+    .demo-area {
+      background: #0d0d1f; border-radius: 8px;
+      padding: 20px; margin-bottom: 14px;
+    }
+    .demo-area p, .demo-area h2 { color: #e2e8f0; margin-bottom: 10px; }
+    .demo-area ul { padding-left: 20px; }
+    .demo-area li { color: #cbd5e1; margin-bottom: 4px; font-size: 14px; }
+
+    .btn {
+      padding: 10px 22px; background: #7c3aed; color: #fff;
+      border: none; border-radius: 8px; cursor: pointer;
+      font-size: 14px; font-weight: bold; margin-right: 10px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #6d28d9; }
+    .btn-red { background: #dc2626; }
+    .btn-red:hover { background: #b91c1c; }
+
+    @media (max-width: 600px) { .mcq-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<h1>DOM — Document Object Model</h1>
+<p class="subtitle">Full Stack Web & App Development | Saylani Mass IT Training</p>
+
+<!-- ======================== -->
+<!--     PART 1 — CONCEPTS    -->
+<!-- ======================== -->
+<div class="part-title">Part 1 — Conceptual Questions</div>
+
+<!-- Q1 -->
+<div class="q-block">
+  <h3>Q1. What is DOM?</h3>
+  <p>DOM stands for <strong>Document Object Model</strong>. It is a programming interface provided by the browser that represents an HTML page as a tree of objects. When a browser loads an HTML file, it converts all the HTML elements into JavaScript objects. This collection of objects is called the DOM.</p>
+  <br/>
+  <p><strong>How JavaScript uses DOM:</strong></p>
+  <ul>
+    <li>JavaScript can use DOM to find any HTML element on the page.</li>
+    <li>It can change the content, style, or structure of elements.</li>
+    <li>It can listen for user actions like clicks, typing, etc.</li>
+    <li>It can add or remove elements dynamically without reloading the page.</li>
+  </ul>
+  <pre>// Example: JavaScript using DOM
+document.getElementById("title").innerHTML = "Hello World!";</pre>
+</div>
+
+<!-- Q2 -->
+<div class="q-block">
+  <h3>Q2. What is DOM Tree Structure?</h3>
+  <p>When a browser reads HTML, it organizes all elements in a tree-like structure. Each element is a <strong>node</strong> in this tree.</p>
+  <div class="tree">HTML
+├── HEAD
+│   └── TITLE
+└── BODY
+    ├── H1
+    └── P</div>
+  <br/>
+  <p><strong>Relationships:</strong></p>
+  <ul>
+    <li><strong>Parent:</strong> An element that contains other elements. Example: BODY is parent of H1 and P.</li>
+    <li><strong>Child:</strong> An element inside another element. Example: H1 and P are children of BODY.</li>
+    <li><strong>Sibling:</strong> Elements that share the same parent. Example: H1 and P are siblings because both are inside BODY.</li>
+  </ul>
+</div>
+
+<!-- Q3 -->
+<div class="q-block">
+  <h3>Q3. Why do we learn DOM?</h3>
+  <p><strong>Advantages of using DOM:</strong></p>
+  <ul>
+    <li>We can change page content without reloading.</li>
+    <li>We can make websites interactive (buttons, forms, popups).</li>
+    <li>We can add or remove HTML elements dynamically.</li>
+    <li>We can respond to user actions like clicks and keyboard input.</li>
+  </ul>
+  <br/>
+  <p><strong>Disadvantages of NOT using DOM:</strong></p>
+  <ul>
+    <li>Page must reload every time content changes.</li>
+    <li>No interactivity possible — website feels old and slow.</li>
+    <li>Cannot build modern features like search filters, live forms, etc.</li>
+  </ul>
+  <br/>
+  <p><strong>With DOM vs Without DOM:</strong></p>
+  <table>
+    <tr><th>With DOM</th><th>Without DOM</th></tr>
+    <tr><td>Content changes instantly</td><td>Page must reload</td></tr>
+    <tr><td>Interactive buttons and forms</td><td>Static HTML only</td></tr>
+    <tr><td>Real-time updates possible</td><td>No real-time updates</td></tr>
+  </table>
+  <br/>
+  <p><strong>Real-world example:</strong> On YouTube, when you click the Like button, the count increases immediately without reloading the page. This is done using DOM manipulation with JavaScript.</p>
+</div>
+
+<!-- Q4 -->
+<div class="q-block">
+  <h3>Q4. querySelector() vs querySelectorAll()</h3>
+  <table>
+    <tr><th>querySelector()</th><th>querySelectorAll()</th></tr>
+    <tr><td>Returns only the <strong>first</strong> matching element</td><td>Returns <strong>all</strong> matching elements as a NodeList</td></tr>
+    <tr><td>Returns a single element or null</td><td>Returns a NodeList (like an array)</td></tr>
+    <tr><td>Faster when you need one element</td><td>Use when you need to loop through many elements</td></tr>
+  </table>
+  <pre>// querySelector — gets first paragraph only
+let firstP = document.querySelector("p");
+
+// querySelectorAll — gets ALL paragraphs
+let allP = document.querySelectorAll("p");
+allP.forEach(function(p) {
+  p.style.color = "red";
+});</pre>
+  <p><strong>Real-life example:</strong> On a shopping website, <code>querySelector()</code> can select the main banner image (only one), while <code>querySelectorAll()</code> can select all product cards to apply a discount badge on each.</p>
+</div>
+
+<!-- Q5 -->
+<div class="q-block">
+  <h3>Q5. getElementById vs getElementsByClassName vs getElementsByTagName</h3>
+  <table>
+    <tr><th>Method</th><th>Definition</th><th>Syntax</th><th>Real-life Example</th></tr>
+    <tr>
+      <td><strong>getElementById()</strong></td>
+      <td>Selects one element using its unique ID</td>
+      <td><code>document.getElementById("myId")</code></td>
+      <td>Select the Login button which has id="login-btn"</td>
+    </tr>
+    <tr>
+      <td><strong>getElementsByClassName()</strong></td>
+      <td>Selects all elements with a specific class name</td>
+      <td><code>document.getElementsByClassName("card")</code></td>
+      <td>Select all product cards with class="product-card"</td>
+    </tr>
+    <tr>
+      <td><strong>getElementsByTagName()</strong></td>
+      <td>Selects all elements of a specific HTML tag</td>
+      <td><code>document.getElementsByTagName("p")</code></td>
+      <td>Select all paragraph tags on a blog page</td>
+    </tr>
+  </table>
+</div>
+
+<!-- Q6 -->
+<div class="q-block">
+  <h3>Q6. innerHTML vs innerText vs textContent vs append vs appendChild</h3>
+  <table>
+    <tr><th>Property / Method</th><th>Definition</th><th>Syntax</th><th>Real-life Example</th></tr>
+    <tr>
+      <td><strong>innerHTML</strong></td>
+      <td>Gets or sets HTML content inside an element (renders HTML tags)</td>
+      <td><code>el.innerHTML = "&lt;b&gt;Hello&lt;/b&gt;"</code></td>
+      <td>Adding a bold error message inside a div</td>
+    </tr>
+    <tr>
+      <td><strong>innerText</strong></td>
+      <td>Gets or sets visible text only (ignores hidden text and tags)</td>
+      <td><code>el.innerText = "Hello"</code></td>
+      <td>Changing the text of a button label</td>
+    </tr>
+    <tr>
+      <td><strong>textContent</strong></td>
+      <td>Gets or sets all text including hidden text (no HTML tags)</td>
+      <td><code>el.textContent = "Hello"</code></td>
+      <td>Reading text from a paragraph including hidden spans</td>
+    </tr>
+    <tr>
+      <td><strong>append()</strong></td>
+      <td>Adds text or elements at the end (accepts strings and nodes)</td>
+      <td><code>el.append("new text")</code></td>
+      <td>Adding a message at the end of a chat box</td>
+    </tr>
+    <tr>
+      <td><strong>appendChild()</strong></td>
+      <td>Adds only a DOM node as the last child (no plain strings)</td>
+      <td><code>el.appendChild(newDiv)</code></td>
+      <td>Adding a newly created li element to a ul list</td>
+    </tr>
+  </table>
+</div>
+
+
+<!-- ======================== -->
+<!--     PART 2 — MCQs        -->
+<!-- ======================== -->
+<div class="part-title">Part 2 — MCQs</div>
+
+<div class="mcq-grid">
+
+  <div class="mcq-card">
+    <p>Q1. What does DOM stand for?</p>
+    <ul>
+      <li class="correct">✔ A) Document Object Model</li>
+      <li>B) Data Object Method</li>
+      <li>C) Document Order Model</li>
+      <li>D) Data Output Method</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q2. Which object represents the entire HTML document?</p>
+    <ul>
+      <li>A) window</li>
+      <li class="correct">✔ B) document</li>
+      <li>C) html</li>
+      <li>D) body</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q3. Which method selects an element using ID?</p>
+    <ul>
+      <li>A) getElementsByClassName()</li>
+      <li>B) querySelector()</li>
+      <li class="correct">✔ C) getElementById()</li>
+      <li>D) createElement()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q4. Which method selects elements using class name?</p>
+    <ul>
+      <li class="correct">✔ A) getElementsByClassName()</li>
+      <li>B) getElementById()</li>
+      <li>C) querySelectorAll()</li>
+      <li>D) appendChild()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q5. Which method returns only the first matching element?</p>
+    <ul>
+      <li class="correct">✔ A) querySelector()</li>
+      <li>B) querySelectorAll()</li>
+      <li>C) getElementsByTagName()</li>
+      <li>D) getElementsByClassName()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q6. Which property allows adding HTML tags inside content?</p>
+    <ul>
+      <li>A) innerText</li>
+      <li>B) textContent</li>
+      <li class="correct">✔ C) innerHTML</li>
+      <li>D) value</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q7. Which method is used to create a new HTML element?</p>
+    <ul>
+      <li>A) appendChild()</li>
+      <li class="correct">✔ B) createElement()</li>
+      <li>C) removeChild()</li>
+      <li>D) querySelector()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q8. Which method adds an element as the last child?</p>
+    <ul>
+      <li>A) prepend()</li>
+      <li class="correct">✔ B) appendChild()</li>
+      <li>C) remove()</li>
+      <li>D) replaceChild()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q9. Which method removes a specific child element?</p>
+    <ul>
+      <li>A) remove()</li>
+      <li class="correct">✔ B) removeChild()</li>
+      <li>C) deleteChild()</li>
+      <li>D) pop()</li>
+    </ul>
+  </div>
+
+  <div class="mcq-card">
+    <p>Q10. Which method replaces an existing element with another?</p>
+    <ul>
+      <li>A) append()</li>
+      <li>B) createElement()</li>
+      <li class="correct">✔ C) replaceChild()</li>
+      <li>D) querySelector()</li>
+    </ul>
+  </div>
+
+</div>
+
+
+<!-- ======================== -->
+<!--   PART 3 — PRACTICAL     -->
+<!-- ======================== -->
+<div class="part-title">Part 3 — Practical Tasks</div>
+
+<!-- Task 1 -->
+<div class="task-box">
+  <h3>Task 1 — Change Text</h3>
+  <div class="demo-area">
+    <p id="change-text">This is the original paragraph text.</p>
+  </div>
+  <button class="btn" onclick="changeText()">Change Text</button>
+  <pre>function changeText() {
+  document.getElementById("change-text").innerHTML =
+    "Text has been changed using DOM!";
+}</pre>
+</div>
+
+<!-- Task 2 -->
+<div class="task-box">
+  <h3>Task 2 — Add List Item</h3>
+  <div class="demo-area">
+    <ul id="my-list">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+  </div>
+  <button class="btn" onclick="addItem()">Add Item</button>
+  <pre>function addItem() {
+  let ul = document.getElementById("my-list");
+  let li = document.createElement("li");
+  li.textContent = "New Item";
+  ul.appendChild(li);
+}</pre>
+</div>
+
+<!-- Task 3 -->
+<div class="task-box">
+  <h3>Task 3 — Remove Last List Item</h3>
+  <div class="demo-area">
+    <ul id="remove-list">
+      <li>Apple</li>
+      <li>Banana</li>
+      <li>Mango</li>
+    </ul>
+  </div>
+  <button class="btn btn-red" onclick="removeItem()">Remove Last Item</button>
+  <pre>function removeItem() {
+  let ul = document.getElementById("remove-list");
+  let lastItem = ul.lastElementChild;
+  if (lastItem) {
+    ul.removeChild(lastItem);
+  }
+}</pre>
+</div>
+
+<!-- Task 4 -->
+<div class="task-box">
+  <h3>Task 4 — Replace Element</h3>
+  <div class="demo-area">
+    <h2 id="old-heading">This is the Old Heading</h2>
+  </div>
+  <button class="btn" onclick="replaceHeading()">Replace Heading</button>
+  <pre>function replaceHeading() {
+  let parent = document.getElementById("old-heading").parentNode;
+  let newH2 = document.createElement("h2");
+  newH2.id = "old-heading";
+  newH2.style.color = "#4ade80";
+  newH2.textContent = "This is the New Heading!";
+  parent.replaceChild(newH2, document.getElementById("old-heading"));
+}</pre>
+</div>
+
+<script>
+  function changeText() {
+    document.getElementById("change-text").innerHTML = "Text has been changed using DOM! ✅";
+  }
+
+  let itemCount = 4;
+  function addItem() {
+    let ul = document.getElementById("my-list");
+    let li = document.createElement("li");
+    li.textContent = "Item " + itemCount;
+    ul.appendChild(li);
+    itemCount++;
+  }
+
+  function removeItem() {
+    let ul = document.getElementById("remove-list");
+    let lastItem = ul.lastElementChild;
+    if (lastItem) { ul.removeChild(lastItem); }
+  }
+
+  function replaceHeading() {
+    let oldH = document.getElementById("old-heading");
+    let parent = oldH.parentNode;
+    let newH2 = document.createElement("h2");
+    newH2.id = "old-heading";
+    newH2.style.color = "#4ade80";
+    newH2.textContent = "This is the New Heading! ✅";
+    parent.replaceChild(newH2, oldH);
+  }
+</script>
+
+</body>
+</html>
